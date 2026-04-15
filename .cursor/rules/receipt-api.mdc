@@ -1,0 +1,23 @@
+---
+description: FastAPI receipt processing standards for Gemini and JSON extraction
+alwaysApply: true
+---
+
+# Receipt API Conventions
+
+- Keep route handlers thin; move Gemini (`google-genai` / `from google import genai`) and parsing logic to helper modules.
+- Prefer async endpoints and run blocking SDK calls in threadpool wrappers.
+- Validate all request payloads with Pydantic models.
+- Return explicit HTTP errors: `404` for missing files, `422` for bad input, `502` for AI failures, `504` for overall timeout.
+
+# Gemini Guardrails
+
+- Use Gemini 1.5 Flash with the original uploaded image (color) and `GOOGLE_API_KEY` only.
+- Prompt with Myanmar-specific guidance: careful reading, Zawgyi→standard Unicode, dictionary/retail context, subscripts (sint) and medials (ya-pin, ya-yit), plus explicit field list and JSON-only output.
+- Enforce strict JSON parsing and reject markdown/code-fenced outputs.
+- Ensure all requested fields are present in the final response; set missing ones to `null`.
+
+# Security And Logging
+
+- Do not log full receipt text from images or sensitive payment data.
+- Read API keys from environment variables only.

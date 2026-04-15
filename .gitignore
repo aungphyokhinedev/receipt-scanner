@@ -1,0 +1,21 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secret/
+
+# Local uploads and runtime files
+uploads/
+
+# OS/editor artifacts
+.DS_Store
+.idea/
+.vscode/
